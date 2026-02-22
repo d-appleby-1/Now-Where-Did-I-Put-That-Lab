@@ -5,6 +5,13 @@
 
 #include "../src/where.hpp"
 
-TEST_CASE( "it returns Hello World" ) {
-    REQUIRE( hello() == "Hello World!" );
+TEST_CASE( "it returns correct indices for character or one character string inputs" ) {
+    REQUIRE( find("the quick brown fox", 'e') == 2);
+    REQUIRE( find("the quick brown fox", "e") == 2);
+    REQUIRE( find("the quick brown fox", ' ') == 3);
+    REQUIRE( find("the quick brown fox", 'j') == -1);
+}
+TEST_CASE( "it returns correct values for string inputs" ) {
+    REQUIRE( find("the quick brown fox", "quick") == 4);
+    REQUIRE( find("the quick brown fox", "quiet") == -1);
 }
